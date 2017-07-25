@@ -65,7 +65,22 @@ Out[3]: Tile(x=268771, y=173129, z=19)
 
 This translate to the request ``http://localhost:4455/{layer name}/19/268771/173129.{extension}``  
 
+The tilestache config specifies a cache directory:
 
+```
+"cache":
+{
+    "name": "Disk",
+    "path": "/tmp/stache",
+    "umask": "0000"
+},
+```
+
+All generated png files will be stored here. So whenever you change the rendering style the cache needs to be wiped. Maybe mapnik has some utility option to do this automatically? Otherwise run
+
+    docker-compose exec tiles-server rm -rf /tmp/stache
+
+ 
 
 
    
