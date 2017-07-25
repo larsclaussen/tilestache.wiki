@@ -41,7 +41,7 @@ TODO
 
 Miscellaneous
 =============
-To request tiles this URL has to be used http://localhost:4455/{layer name}/{zoom}/{column}/{row}.{extension}. So to see the whole extend you have to request http://localhost:4455/{layer name}/0/0/0.{extension}. 
+To request tiles this URL has to be used ``http://localhost:4455/{layer name}/{zoom}/{column}/{row}.{extension}``. So to see the whole extend you have to request ``http://localhost:4455/{layer name}/0/0/0.{extension}``. 
 
 A tool that I found extremely useful is [mercantile](https://github.com/mapbox/mercantile). It has a function that based on the longitude, latitude and zoomlevel returns the tile's ``x,y,z``. 
 
@@ -63,7 +63,7 @@ In [3]: mercantile.tile(4.5504727, 52.0215892,19)
 Out[3]: Tile(x=268771, y=173129, z=19)
 ```
 
-This translate to the request http://localhost:4455/{layer name}/19/268771/173129.{extension}  
+This translate to the request ``http://localhost:4455/{layer name}/19/268771/173129.{extension}``  
 
 
 
