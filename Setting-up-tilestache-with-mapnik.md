@@ -20,7 +20,7 @@ The compose file points to the docker image I mentioned earlier. It maps the por
 to 4455. It also creates a volume called ``tiles`` which is also the working_dir. Like this we can easily reference to our local files form the running docker.
 To start the server we call the script ``/srv/tilestache/tilestache-server.py``. The  ``-i`` option change the ip address to ``0.0.0.0``, otherwise we wouldn't be able to connect the server from the browser on localhost.
 
-'''
+```
   tiles-server:
     image: larsinhovegas/tilestache:latest
     ports:
@@ -29,7 +29,7 @@ To start the server we call the script ``/srv/tilestache/tilestache-server.py``.
       - .:/tiles
     command: /srv/tilestache/tilestache-server.py -i '0.0.0.0' -c /tiles/config/tilestache_test.cfg
     working_dir: /tiles
-'''  
+```  
 
 Mapnik styles
 ============
@@ -51,7 +51,7 @@ To install run::
 
 In a shell session
 
-'''
+```
 In [1]: import mercantile
 In [2]: mercantile.tile?
 Signature: mercantile.tile(lng, lat, zoom, truncate=False)
@@ -61,7 +61,7 @@ Type:      function
 
 In [3]: mercantile.tile(4.5504727, 52.0215892,19)
 Out[3]: Tile(x=268771, y=173129, z=19)
-'''
+```
 
 This translate to the request http://localhost:4455/{layer name}/19/268771/173129.{extension}  
 
