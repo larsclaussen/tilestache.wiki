@@ -101,7 +101,7 @@ class Coordinate:
         self.zoom = zoom 
 ```
 
-That said is easily assumed that a request is made up of ``/{row}/{column}/{zoom}`` which is it not! The [tilestache API](http://tilestache.org/doc/#requesting-tiles) states 
+That said it is easily assumed that a request is made up of ``/{row}/{column}/{zoom}`` which is it not! The [tilestache API](http://tilestache.org/doc/#requesting-tiles) states 
 
 > TileStache URLs are based on a Google Maps-like scheme:
 
