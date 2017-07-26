@@ -6,7 +6,9 @@ docker images
 =============  
 
 
-There are a few docker images out there. The first one that pop up on a google search is [the one by gisce](https://hub.docker.com/r/gisce/docker-tilestache/). It a bare image and the readme explicitly states > Extend from this container and add your tilestache.conf. Some information on how to start the tilestache-server for example would have been helpful, however. 
+There are a few docker images out there. The first one that pop up on a google search is [the one by gisce](https://hub.docker.com/r/gisce/docker-tilestache/). It a bare image and the readme explicitly states 
+> Extend from this container and add your tilestache.conf. 
+Some information on how to start the tilestache-server for example would have been helpful, however. 
 
 I ended up slightly modifying the image by moving the tilestache files ``tilestache-render.py``, ``tilestache-seed.py``, ``tilestache-server.py`` to the ``/srv/tilestache`` directory. I also added a default config in the same directory. The image can be found [on the docker hub](https://hub.docker.com/r/larsinhovegas/tilestache/)
 
