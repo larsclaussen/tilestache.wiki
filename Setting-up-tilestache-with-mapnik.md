@@ -19,8 +19,7 @@ docker-compose
 
 I set up a simple docker-compose file to run the tilestache server. It is part of this repo, as well as the mapnik styles and the tilestache config file. 
 
-The compose file points to the docker image I mentioned earlier. It maps the port 8080 (tilestache default port)  
-to 4455. It also creates a volume called ``tiles`` which is also the working_dir. Like this we can easily reference to our local files form the running docker.
+The compose file points to the docker image I mentioned earlier. It maps the port 8080 (tilestache default port)  to 4455. It also creates a volume called ``tiles`` which is also the working_dir. Like this we can easily reference to our local files from the running docker.
 To start the server we call the script ``/srv/tilestache/tilestache-server.py``. The  ``-i`` option change the ip address to ``0.0.0.0``, otherwise we wouldn't be able to connect the server from the browser on localhost.
 
 ```
