@@ -82,7 +82,48 @@ All generated png files will be stored here. So whenever you change the renderin
 
  
 
+When using the python binding directly watch out when passing arguments to the Modestmap ``Coordinate`` object. The Tilestache [readme](https://github.com/TileStache/TileStache) gives the following example on you to get an instance
 
+    # like http://tile.openstreetmap.org/1/0/0.png
+    coord = ModestMaps.Core.Coordinate(0, 0, 1)
+
+The object initialization looks like this
+
+```
+class Coordinate:
+    MAX_ZOOM = 25
+
+    def __init__(self, row, column, zoom):
+        self.row = row
+        self.column = column
+        self.zoom = zoom 
+```
+
+That said is easily assumed that a request is made up of ``/{row}/{column}/{zoom}`` which is it not! The [tilestache API](http://tilestache.org/doc/#requesting-tiles) states 
+
+> TileStache URLs are based on a Google Maps-like scheme:
+
+> /{layer name}/{zoom}/{column}/{row}.{extension}
+
+I ended up with code like this that was projecting my tiles incorrectly
+
+```
+x = int(get_params['x'])
+y = int(get_params['y'])
+zoom = int(get_params['z'])
+extension = 'png'
+coord = ModestMaps.Core.Coordinate(x, y, zoom)
+```
+
+Which should have been ``coord = ModestMaps.Core.Coordinate(y, x, zoom)`` (you have to flip the parameters) 
+
+Whereas 
+```
+path_info = "%s/%s/%s/%s.%s" % (layer_name, zoom, x, y, extension)
+coord, extension = TileStache.splitPathInfo(path_info)[1:]
+```
+
+does yield a valid ``coord`` object. 
    
 
   
