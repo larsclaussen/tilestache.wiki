@@ -53,7 +53,7 @@ class ShapeProvider(MapnikProvider, object):
         if not _mapfile:
             _mapfile_path = self.redis_client.get('mapfile:%s' % self.key)
             _mapfile = os.path.join(
-                _mapfile_path, 'style_test_core.xml'
+                _mapfile_path, 'style_grid.xml'
             )
             # put it in the local cache dict
             _mapfile_cache[self.key] = _mapfile
@@ -61,4 +61,21 @@ class ShapeProvider(MapnikProvider, object):
         if _mapfile != self.mapfile:
             logger.info("[*] Changed xml_path from {} to {}".format(self.mapfile, _mapfile))
             self.mapfile = _mapfile
+```
+
+
+The config then looks like this:
+
+```
+        'grid':
+        {
+          "provider":
+          {
+            'class': '<your module>.providers.Vector:ShapeProvider',
+            'kwargs': {
+                "mapfile": "",
+            },
+          },
+        },
+    }
 ```
