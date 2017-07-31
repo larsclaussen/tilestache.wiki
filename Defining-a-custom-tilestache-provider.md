@@ -1,6 +1,6 @@
 Lately I was exploring the capalities of [tilestache with mapnik in a basic setup using docker and docker-compose](https://github.com/larsclaussen/tilestache/wiki/Setting-up-tilestache-with-mapnik).
-Now it is time to dig a little deeper. We wanted to be able to change some input variables dynamically, especially
-to set the input directory of the datasource was a main objective. ``tilestache``'s custom providers to the rescue!
+Now it is time to dig a little deeper. In a project we are considering to use tilestache, but we must be able to change some input variables dynamically. Especially
+to set the input directory of the datasource is a main objective. ``tilestache``'s custom providers to the rescue!
 A custom provider basically sub-classes the provider you are defining in your config, in our case the
 ``ImageProvider``. As the doc string of the provider states:  
 
